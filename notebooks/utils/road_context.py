@@ -268,7 +268,7 @@ class RoadContext:
 
     def _plot_road_connector(self, ax):
         return self.road_connector.plot(
-            linestyle="-.",
+            linestyle="-",
             linewidth=2,
             color="tab:red",
             label="road_connector",
