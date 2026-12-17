@@ -259,7 +259,7 @@ class RoadContext:
                     linestyle="--",
                     linewidth=2,
                     color=cmap(k),
-                    label=f"lineal_barr:{layer_name}",
+                    label=f"lb:{layer_name}",
                     ax=ax
                 )
             )
@@ -279,7 +279,7 @@ class RoadContext:
         return self.polygon_barrier.plot(
             color="green",
             alpha=0.25,
-            label="polygon_barrier",
+            label="pol_barrier",
             ax=ax
         )
 
