@@ -208,7 +208,7 @@ class RoadContext:
         self._plot_polygon_barrier(ax)
         self._plot_urban_reference(ax)
         
-        ax.legend()
+        ax.legend(ncols=4, bbox_to_anchor=(0.5, 0), loc='lower center')
 
         return fig
 
@@ -216,11 +216,12 @@ class RoadContext:
     def _plot_roads(self, ax, road_hierarchy:dict[str,float]=None):
         if road_hierarchy:
             
-            cmap = plt.get_cmap("tab10")
+            cmap = plt.get_cmap("okabe_ito")
 
             # Elementos de visualización
             zorder = 0
             for layer_name, lw in road_hierarchy.items():
+                
                 (
                     self
                     .roads
@@ -229,6 +230,7 @@ class RoadContext:
                         linestyle="-",
                         linewidth=1.1 if lw is None else lw,
                         color=cmap(zorder),
+                        alpha=0.4 if zorder == 0 else 1.0,
                         zorder=zorder,
                         label=f"roads:{layer_name}",
                         ax=ax
@@ -246,19 +248,29 @@ class RoadContext:
 
 
     def _plot_lineal_barrier(self, ax):
-        return self.lineal_barrier.plot(
-            linestyle="--",
-            linewidth=2,
-            color="black",
-            label="lineal_barrier",
-            ax=ax
-        )
+        k = 0
+        cmap = plt.get_cmap("Set1")
+        for layer_name in self.layer_config["lineal_barrier"]:
+            (
+                self
+                .lineal_barrier
+                .query("layer_name == @layer_name")
+                .plot(
+                    linestyle="--",
+                    linewidth=2,
+                    color=cmap(k),
+                    label=f"lineal_barr:{layer_name}",
+                    ax=ax
+                )
+            )
+            k += 1
+        return ax
 
     def _plot_road_connector(self, ax):
         return self.road_connector.plot(
             linestyle="-.",
             linewidth=2,
-            color="#eb3480",
+            color="tab:red",
             label="road_connector",
             ax=ax
         )
