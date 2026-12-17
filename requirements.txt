@@ -1,0 +1,31 @@
+# Data processing
+numpy
+pandas
+scipy
+
+# Geospatial processing
+geopandas
+shapely
+pyproj
+pyogrio
+
+# Spatial analysis
+libpysal
+spopt
+
+# Network analysis
+networkx
+momepy
+
+# Clustering and optimization
+scikit-learn
+scikit-learn-extra
+
+# Visualization
+matplotlib
+plotly
+folium
+mapclassify
+
+# Utilities
+tqdm
