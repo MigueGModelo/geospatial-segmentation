@@ -227,3 +227,9 @@ __marimo__/
 *.csv
 *.zip
 *.gpkg
+*.pbf
+*.shp
+*.cpg
+*.prj
+*.dbf
+*.shx

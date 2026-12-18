@@ -26,6 +26,8 @@ matplotlib
 plotly
 folium
 mapclassify
+osmnx 
+osmium
 
 # Utilities
 tqdm

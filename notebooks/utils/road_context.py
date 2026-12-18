@@ -202,6 +202,15 @@ class RoadContext:
         # Especificaciones de figura
         fig, ax = plt.subplots(figsize=(15,15))
 
+        if self.polygon is not None:
+            self.polygon.plot(
+                facecolor="none",
+                edgecolor="black",
+                linewidth=1.5,
+                alpha=0.5,
+                label="polygon",
+                ax=ax)
+
         self._plot_roads(ax, road_hierarchy)
         self._plot_lineal_barrier(ax)
         self._plot_road_connector(ax)
